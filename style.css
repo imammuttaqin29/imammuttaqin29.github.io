@@ -150,6 +150,8 @@ article { display: grid; padding: 1.5rem; }
 .pair section { display: grid; grid-template-rows: auto 1fr; margin: 0; }
 .pair article { align-content: start; }
 .pair ul { margin: 0; padding: 1.5rem 1.5rem 1.5rem 2.6rem; }
+.pair a { color: var(--accent); font-weight: 600; text-underline-offset: .2em; }
+.issuer { display: block; color: var(--muted); }
 
 @media (max-width: 47.99rem) {
   header { align-items: end; min-height: 40rem; padding-bottom: 4rem; }
