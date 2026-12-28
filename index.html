@@ -19,7 +19,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     <div class="sky" aria-hidden="true">
       <i class="stars"></i>
       <i class="cloud c1"></i><i class="cloud c2"></i>
-      <svg class="rocket"><use href="#rocket"/></svg>
+      <div class="hero-rocket"><svg class="rocket"><use href="#rocket"/></svg></div>
       <i class="cloud c3"></i>
     </div>
     <div class="intro">
@@ -275,6 +275,25 @@
     const today = new Date();
     const beforeSeptember = today.getMonth() < 8;
     document.getElementById("qa-years").textContent = today.getFullYear() - 2020 - (beforeSeptember ? 1 : 0);
+  </script>
+  <script>
+    // The hero rocket is a Lottie animation. The plain SVG stays if it cannot load or motion is reduced.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const player = document.createElement("script");
+      player.src = "lottie/lottie_light.min.js";
+      player.onload = async () => {
+        const response = await fetch("lottie/rocket.json");
+        if (!response.ok) return;
+        const hero = document.querySelector(".hero-rocket");
+        const box = document.createElement("div");
+        box.className = "lottie";
+        hero.append(box);
+        const animation = lottie.loadAnimation({ container: box, renderer: "svg", autoplay: false, animationData: await response.json() });
+        hero.classList.add("is-lottie");
+        new IntersectionObserver(([entry]) => entry.isIntersecting ? animation.play() : animation.pause()).observe(hero);
+      };
+      document.body.append(player);
+    }
   </script>
 </body>
 </html>

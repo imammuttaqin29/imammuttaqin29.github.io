@@ -47,6 +47,8 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .nose, .flame-outer { fill: var(--apricot); }
 .flame-inner { fill: #fbe3b0; }
 .window { fill: #b5dbe4; stroke: light-dark(#3f8f8f, #5fa9a5); stroke-width: 5; }
+.window-ring { stroke: light-dark(#3f8f8f, #5fa9a5); }
+.puff, .streak { fill: var(--cloud); }
 .flame { transform-origin: 60px 148px; }
 
 /* Hero */
@@ -61,7 +63,11 @@ header {
 }
 
 .sky { position: absolute; inset: 0; }
-.sky .rocket { position: absolute; right: max(4rem, (100% - 60rem) / 2); top: 14%; width: clamp(9rem, 17vw, 13rem); rotate: 14deg; }
+.hero-rocket { position: absolute; right: max(4rem, (100% - 60rem) / 2); top: 14%; width: clamp(9rem, 17vw, 13rem); rotate: 14deg; }
+.is-lottie .rocket { visibility: hidden; }
+/* The Lottie canvas is 320 x 380 with the 120 x 220 rocket placed at 100, 30 */
+.lottie { position: absolute; left: -83.33%; top: -13.64%; width: 266.67%; }
+.lottie svg { display: block; }
 
 .stars {
   position: absolute;
@@ -140,7 +146,7 @@ article { display: grid; padding: 1.5rem; }
 
 @media (max-width: 47.99rem) {
   header { align-items: end; min-height: 40rem; padding-bottom: 4rem; }
-  .sky .rocket { right: 2.5rem; top: 2.5rem; width: 6.5rem; }
+  .hero-rocket { right: 2.5rem; top: 2.5rem; width: 6.5rem; }
   .c3 { right: -6rem; bottom: auto; top: 13rem; scale: .7; }
   .c1 { right: 45%; top: 3rem; }
   .c2 { display: none; }
@@ -170,7 +176,7 @@ article { display: grid; padding: 1.5rem; }
   .intro > :nth-child(4) { animation-delay: .3s; }
   .intro > :nth-child(5) { animation-delay: .4s; }
 
-  .sky .rocket { animation: launch 1.6s cubic-bezier(.2, .7, .2, 1) backwards, hover 6s 1.6s ease-in-out infinite; }
+  .hero-rocket { animation: launch 1.6s cubic-bezier(.2, .7, .2, 1) backwards; }
   .flame { animation: flicker .5s ease-in-out infinite alternate; }
   .stars { animation: twinkle 5s ease-in-out infinite alternate; }
   .cloud { animation: drift 16s ease-in-out infinite alternate; }
@@ -189,7 +195,6 @@ article { display: grid; padding: 1.5rem; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(2rem); } }
 @keyframes launch { from { opacity: 0; transform: translateY(60vh); } }
-@keyframes hover { 50% { transform: translateY(-1.1rem) rotate(2deg); } }
 @keyframes flicker { from { transform: scale(.92, .82); } to { transform: scale(1.04, 1.1); } }
 @keyframes twinkle { from { opacity: .35; } to { opacity: .9; } }
 @keyframes drift { to { transform: translateX(-3.5rem); } }
