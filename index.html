@@ -61,7 +61,7 @@
   <main>
   <section class="about">
     <h2 id="about">About</h2>
-    <p>Senior Quality Assurance Engineer with more than 6 years of experience in QA and 2 years in technical support, across the finance and marketplace industries. Focused on UI and API test automation with Java, using Selenium, Katalon and REST Assured, with test runs in Jenkins and reports in Allure. Also experienced with Cypress, Postman, Jest, Git, Jira and Agile methodologies. Holds a bachelor's degree in Information Technology with a focus on software engineering.</p>
+    <p>Senior Quality Assurance Engineer with more than <span id="qa-years">6</span> years of experience in QA and 2 years in technical support, across the finance and marketplace industries. Focused on UI and API test automation with Java, using Selenium, Katalon and REST Assured, with test runs in Jenkins and reports in Allure. Also experienced with Cypress, Postman, Jest, Git, Jira and Agile methodologies. Holds a bachelor's degree in Information Technology with a focus on software engineering.</p>
   </section>
   <section>
     <h2 id="skills">Skills and tech stack</h2>
@@ -252,5 +252,11 @@
   </section>
   </div>
   </main>
+  <script>
+    // QA experience started in 2020; the count goes up every 1 September.
+    const today = new Date();
+    const beforeSeptember = today.getMonth() < 8;
+    document.getElementById("qa-years").textContent = today.getFullYear() - 2020 - (beforeSeptember ? 1 : 0);
+  </script>
 </body>
 </html>
