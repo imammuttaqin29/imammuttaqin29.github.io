@@ -119,12 +119,13 @@ main { max-width: 71rem; margin: 0 auto; padding: 4.5rem 1.5rem 5rem; }
 section + section, .pair { margin-top: 5rem; }
 .about p { max-width: 46rem; margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.2rem); line-height: 1.75; }
 
-dl > div, article, .pair ul, .services li { border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow); }
+dl > div, article, .pair ul, .services ul:not(.regions) li { border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow); }
 
 /* Services */
-.services ul { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.services li { margin: 0; padding: 1.5rem; }
-.services li p { margin: .4rem 0 0; color: var(--muted); }
+.services ul:not(.regions) { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.services ul:not(.regions) li { margin: 0; padding: 1.5rem; }
+.services ul:not(.regions) li p { margin: .4rem 0 0; color: var(--muted); }
+.regions { margin: 0 0 1.5rem; }
 
 /* Skills */
 dl { display: grid; gap: 1rem; margin: 0; }
@@ -160,7 +161,7 @@ article { display: grid; padding: 1.5rem; }
 }
 
 @media (min-width: 40rem) {
-  dl, .services ul { grid-template-columns: 1fr 1fr; }
+  dl, .services ul:not(.regions) { grid-template-columns: 1fr 1fr; }
   .timeline article { grid-template-columns: 1fr auto; column-gap: 1.5rem; padding: 1.75rem; }
   .timeline article > * { grid-column: 1 / -1; }
   .timeline article h3 { grid-area: 1 / 1; }
@@ -188,13 +189,13 @@ article { display: grid; padding: 1.5rem; }
   .cloud { animation: drift 16s ease-in-out infinite alternate; }
   .c2 { animation-duration: 22s; animation-direction: alternate-reverse; }
 
-  .links a, dl > div, article, .services li { transition: translate .25s ease-out, box-shadow .25s ease-out; }
-  .links a:hover, dl > div:hover, article:hover, .services li:hover { translate: 0 -4px; }
+  .links a, dl > div, article, .services ul:not(.regions) li { transition: translate .25s ease-out, box-shadow .25s ease-out; }
+  .links a:hover, dl > div:hover, article:hover, .services ul:not(.regions) li:hover { translate: 0 -4px; }
   dd { transition: background-color .25s, color .25s; }
   dl > div:hover dd { background: var(--accent); color: var(--on-accent); }
 
   @supports (animation-timeline: view()) {
-    h2, .about p, dl > div, article, .pair ul, .services li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 10rem; }
+    h2, .about p, dl > div, article, .pair ul, .services ul:not(.regions) li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 10rem; }
     .track::after { animation: fill linear both; animation-timeline: --trip; }
   }
 }
