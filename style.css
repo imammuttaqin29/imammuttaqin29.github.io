@@ -1,35 +1,133 @@
-:root { color-scheme: light dark; --accent: light-dark(#001b87, #a9b8ff); --line: light-dark(#d9dce8, #343a52); }
+/* Tokens: change colors and sizes here */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #12141f);
+  --text: light-dark(#1b1e2b, #e8eaf2);
+  --muted: light-dark(#50566b, #b0b6ca);
+  --line: light-dark(#d9dce8, #343a52);
+  --accent: light-dark(#001b87, #a9b8ff);
+  --navy: #001b87;
+  --cream: #ffefb0;
+  --sidebar-width: 20rem;
+  --label-width: 12rem;
+  --rocket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 4C22 12 18 20 18 30v18q14 6 28 0V30C46 20 42 12 32 4ZM20 21h24M18 36C10 40 7 48 7 58h5l9-9M46 36c8 4 11 12 11 22h-5l-9-9M32 46v14'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/svg%3E");
+}
+
+/* Base */
 * { box-sizing: border-box; }
-body { max-width: 48rem; margin: 0 auto; padding: 1.5rem; font: 1rem/1.6 system-ui, sans-serif; background: light-dark(#fff, #12141f); color: light-dark(#1b1e2b, #e8eaf2); }
-h1 { margin: 0; font-size: clamp(1.75rem, 6vw, 2.75rem); line-height: 1.2; }
-header p { margin: .75rem 0; }
-.banner {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 2rem clamp(1.25rem, 5vw, 2.5rem); border-radius: 2rem; color: #fff;
-  background: radial-gradient(circle, #ffffff2e 1.5px, transparent 2px) 0 0 / 2rem 2rem, #001b87;
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+
+h1 { margin: 0; font-size: 2.25rem; line-height: 1.15; }
+h2 { margin: 3rem 0 1rem; color: var(--accent); font-size: 1.5rem; line-height: 1.3; scroll-margin-top: 1.5rem; }
+h3 { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+
+ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+li + li { margin-top: .25rem; }
+a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+/* Header: top block on small screens, sidebar on wide screens */
+header {
+  padding: 2rem 1.5rem;
+  background: radial-gradient(circle, #ffffff2e 1.5px, transparent 2px) 0 0 / 2rem 2rem, var(--navy);
+  color: #fff;
   print-color-adjust: exact;
 }
-.banner::before {
-  content: ""; flex: none; width: clamp(4rem, 20vw, 9rem); aspect-ratio: 1;
+
+header::before {
+  content: "";
+  display: block;
+  width: 5rem;
+  aspect-ratio: 1;
+  margin: 0 0 1rem -.5rem;
   background: linear-gradient(90deg, #84d8ff, #ea80fc);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 4C22 12 18 20 18 30v18q14 6 28 0V30C46 20 42 12 32 4ZM20 21h24M18 36C10 40 7 48 7 58h5l9-9M46 36c8 4 11 12 11 22h-5l-9-9M32 46v14'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: var(--rocket) center / contain no-repeat;
+  print-color-adjust: exact;
 }
-.banner > div { text-align: right; }
-.banner p { margin: 0; }
-.banner .role { margin-top: .25rem; color: #ffefb0; font-weight: 600; }
-nav { display: flex; gap: 1.25rem; }
-a { color: var(--accent); }
-h2 { margin: 2.5rem 0 .5rem; font-size: 1.25rem; color: var(--accent); }
-dl { margin: 0; }
+
+.intro p { margin: 0; }
+.intro .role { margin: .5rem 0; color: var(--cream); font-weight: 600; }
+
+header a { color: #fff; }
+nav a { text-decoration: none; }
+
+.profiles { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.profiles a { padding: .5rem 1rem; border: 1px solid #fff; border-radius: .5rem; background: var(--navy); font-weight: 600; }
+.profiles a:hover { background: #fff; color: var(--navy); }
+
+.sections { display: none; }
+.sections a { padding: .4rem 0; }
+.sections a:hover { color: var(--cream); text-decoration: underline; }
+
+/* Content */
+main { max-width: 54rem; padding: 2rem 1.5rem 3rem; }
+main > h2:first-child { margin-top: 0; }
+main > p { margin: 0; }
+
+/* Skills table */
+dl { margin: 0; border-bottom: 1px solid var(--line); }
 dt { padding-top: .75rem; border-top: 1px solid var(--line); font-weight: 600; }
-dd { margin: 0 0 .75rem; }
-@media (min-width: 40rem) {
-  dl { display: grid; grid-template-columns: 14rem 1fr; }
-  dt, dd { margin: 0; padding: .75rem 0; border-top: 1px solid var(--line); }
+dd { margin: 0; padding-bottom: .75rem; }
+
+/* Experience and education timeline */
+article {
+  position: relative;
+  display: grid;
+  padding: 0 0 2rem 1.75rem;
+  border-left: 2px solid var(--line);
+  margin-left: 6px;
 }
-h3 { margin: 0; font-size: 1.05rem; line-height: 1.4; }
-article { padding: 1rem 0; border-top: 1px solid var(--line); }
-.org, .dates { margin: 0; }
-.dates { font-size: .9rem; opacity: .8; }
-ul { margin: .5rem 0 0; padding-left: 1.25rem; }
-@media print { article { break-inside: avoid; } }
+
+article::before {
+  content: "";
+  position: absolute;
+  top: .3rem;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.org, .dates { margin: 0; color: var(--muted); }
+.org strong { color: var(--text); }
+.dates { order: -1; font-size: .9rem; }
+
+/* Medium screens: skill labels beside their values */
+@media (min-width: 40rem) {
+  dl { display: grid; grid-template-columns: var(--label-width) 1fr; }
+  dt { padding: .75rem 1rem .75rem 0; }
+  dd { padding: .75rem 0; border-top: 1px solid var(--line); }
+}
+
+/* Wide screens: sticky sidebar */
+@media screen and (min-width: 60rem) {
+  body { display: grid; grid-template-columns: var(--sidebar-width) 1fr; }
+  header { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 2.5rem 2rem; }
+  header::before { width: 7rem; }
+  .sections { display: grid; margin-top: 2rem; }
+  main { padding: 3rem 3.5rem; }
+}
+
+/* Print and Save as PDF */
+@media print {
+  @page { margin: 12mm; }
+
+  :root { color-scheme: light; --label-width: 10rem; }
+  body { font-size: 9.5pt; line-height: 1.35; }
+
+  header { display: grid; grid-template-columns: 4rem 1fr; align-items: center; column-gap: 1.25rem; padding: 1rem 1.25rem; border-radius: .75rem; }
+  header::before { grid-row: 1 / 3; width: 4rem; margin: 0; }
+  h1 { font-size: 1.6rem; }
+  .intro .role { margin: .15rem 0; }
+  .profiles { margin-top: .4rem; }
+  .profiles a { padding: 0; border: 0; background: none; }
+  .profiles a::after { content: " (" attr(href) ")"; font-weight: 400; }
+
+  main { max-width: none; padding: 1rem 0 0; }
+  h2 { margin: 1rem 0 .5rem; font-size: 1.25rem; }
+  h2 { break-after: avoid; }
+  li + li { margin-top: 0; }
+  article { padding-bottom: .7rem; break-inside: avoid; }
+  dt, dd { padding-block: .25rem; }
+}
