@@ -14,3 +14,9 @@ dd { margin: 0 0 .75rem; }
   dl { display: grid; grid-template-columns: 14rem 1fr; }
   dt, dd { margin: 0; padding: .75rem 0; border-top: 1px solid var(--line); }
 }
+h3 { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+article { padding: 1rem 0; border-top: 1px solid var(--line); }
+.org, .dates { margin: 0; }
+.dates { font-size: .9rem; opacity: .8; }
+ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+@media print { article { break-inside: avoid; } }
