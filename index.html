@@ -6,6 +6,9 @@
   <title>Imam Muttaqin | Senior Quality Assurance Engineer</title>
   <meta name="description" content="Imam Muttaqin, Senior Quality Assurance Engineer based in Jakarta, Indonesia.">
   <link rel="canonical" href="https://imammuttaqin29.github.io/">
+  <meta name="theme-color" content="#d3e8e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14292e" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -16,54 +19,116 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
+  <svg class="defs" aria-hidden="true">
+    <symbol id="rocket" viewBox="0 0 120 220">
+      <g class="flame"><path class="flame-outer" d="M43 148Q60 222 77 148Z"/><path class="flame-inner" d="M50 148Q60 194 70 148Z"/></g>
+      <path class="fin" d="M37 98C17 110 11 134 14 156L43 142ZM83 98C103 110 109 134 106 156L77 142Z"/>
+      <path class="hull" d="M60 8C34 36 30 76 34 118L42 150H78L86 118C90 76 86 36 60 8Z"/>
+      <path class="nose" d="M60 8C48 21 41 36 37 54H83C79 36 72 21 60 8Z"/>
+      <circle class="window" cx="60" cy="82" r="13"/>
+      <path class="fin" d="M56 116h8v36h-8z"/>
+    </symbol>
+  </svg>
   <header>
+    <div class="sky" aria-hidden="true">
+      <i class="stars"></i>
+      <i class="cloud c1"></i><i class="cloud c2"></i>
+      <svg class="rocket"><use href="#rocket"/></svg>
+      <i class="cloud c3"></i>
+    </div>
     <div class="intro">
       <p>Hi there! I'm</p>
       <h1>Imam Muttaqin</h1>
       <p class="role">Senior Quality Assurance Engineer</p>
       <p>Jakarta, Indonesia</p>
-      <p><a href="mailto:imammuthaqien@gmail.com">imammuthaqien@gmail.com</a></p>
+      <p class="links">
+        <a class="primary" href="mailto:imammuthaqien@gmail.com">imammuthaqien@gmail.com</a>
+        <a href="https://linkedin.com/in/imammuttaqin29">LinkedIn</a>
+        <a href="https://github.com/imammuttaqin29">GitHub</a>
+      </p>
     </div>
-    <nav class="profiles" aria-label="Profiles">
-      <a href="https://linkedin.com/in/imammuttaqin29">LinkedIn</a>
-      <a href="https://github.com/imammuttaqin29">GitHub</a>
-    </nav>
-    <nav class="sections" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#certifications">Certifications</a>
-    </nav>
   </header>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#certifications">Certifications</a>
+  </nav>
   <main>
+  <section class="about">
     <h2 id="about">About</h2>
     <p>Senior Quality Assurance Engineer with more than 6 years of experience in QA and 2 years in technical support, across the finance and marketplace industries. Focused on UI and API test automation with Java, using Selenium, Katalon and REST Assured, with test runs in Jenkins and reports in Allure. Also experienced with Cypress, Postman, Jest, Git, Jira and Agile methodologies. Holds a bachelor's degree in Information Technology with a focus on software engineering.</p>
-
+  </section>
+  <section>
     <h2 id="skills">Skills and tech stack</h2>
     <dl>
-      <dt>Test automation</dt>
-      <dd>Selenium, Katalon, Cypress, Jest, Mocha, Gherkin, Allure</dd>
-      <dt>API testing</dt>
-      <dd>REST Assured, Postman, Insomnia, GraphQL</dd>
-      <dt>Languages and runtime</dt>
-      <dd>Java, JavaScript, Apache Groovy, Node.js</dd>
-      <dt>CI/CD and build</dt>
-      <dd>Jenkins, GitHub Actions, GitLab CI, Apache Maven</dd>
-      <dt>Databases</dt>
-      <dd>PostgreSQL, MySQL, MariaDB, Microsoft SQL Server, ClickHouse, MongoDB</dd>
-      <dt>Cloud and server</dt>
-      <dd>Google Cloud, Nginx</dd>
-      <dt>Ways of working</dt>
-      <dd>Agile methodologies</dd>
-      <dt>Collaboration</dt>
-      <dd>Git, Bitbucket, Jira, Zephyr, Confluence</dd>
+      <div>
+        <dt>Test automation</dt>
+        <dd>Selenium</dd>
+        <dd>Katalon</dd>
+        <dd>Cypress</dd>
+        <dd>Jest</dd>
+        <dd>Mocha</dd>
+        <dd>Gherkin</dd>
+        <dd>Allure</dd>
+      </div>
+      <div>
+        <dt>API testing</dt>
+        <dd>REST Assured</dd>
+        <dd>Postman</dd>
+        <dd>Insomnia</dd>
+        <dd>GraphQL</dd>
+      </div>
+      <div>
+        <dt>Languages and runtime</dt>
+        <dd>Java</dd>
+        <dd>JavaScript</dd>
+        <dd>Apache Groovy</dd>
+        <dd>Node.js</dd>
+      </div>
+      <div>
+        <dt>CI/CD and build</dt>
+        <dd>Jenkins</dd>
+        <dd>GitHub Actions</dd>
+        <dd>GitLab CI</dd>
+        <dd>Apache Maven</dd>
+      </div>
+      <div>
+        <dt>Databases</dt>
+        <dd>PostgreSQL</dd>
+        <dd>MySQL</dd>
+        <dd>MariaDB</dd>
+        <dd>Microsoft SQL Server</dd>
+        <dd>ClickHouse</dd>
+        <dd>MongoDB</dd>
+      </div>
+      <div>
+        <dt>Cloud and server</dt>
+        <dd>Google Cloud</dd>
+        <dd>Nginx</dd>
+      </div>
+      <div>
+        <dt>Ways of working</dt>
+        <dd>Agile methodologies</dd>
+      </div>
+      <div>
+        <dt>Collaboration</dt>
+        <dd>Git</dd>
+        <dd>Bitbucket</dd>
+        <dd>Jira</dd>
+        <dd>Zephyr</dd>
+        <dd>Confluence</dd>
+      </div>
     </dl>
-
+  </section>
+  <section>
     <h2 id="experience">Experience</h2>
+    <div class="timeline">
+      <div class="track" aria-hidden="true"><svg class="rocket"><use href="#rocket"/></svg></div>
     <article>
       <h3>Senior Quality Assurance Engineer</h3>
       <p class="org"><strong>Jaya Agung Teknologi</strong>, Jakarta, Indonesia</p>
@@ -165,14 +230,18 @@
         <li>Planned effective networks for use before and after graduation exams.</li>
       </ul>
     </article>
-
+    </div>
+  </section>
+  <div class="pair">
+  <section>
     <h2 id="education">Education</h2>
     <article>
       <h3>Bachelor's degree, Computer Software Engineering</h3>
       <p class="org"><strong>Universitas CIC Cirebon</strong></p>
       <p class="dates"><time datetime="2013-09">Sep 2013</time> – <time datetime="2018-08">Aug 2018</time></p>
     </article>
-
+  </section>
+  <section>
     <h2 id="certifications">Certifications</h2>
     <ul>
       <li>Data Analysis with Python</li>
@@ -180,6 +249,8 @@
       <li>Rest API Testing (Automation) from Scratch - RestAssured Java</li>
       <li>Scrum Fundamentals Certified</li>
     </ul>
+  </section>
+  </div>
   </main>
 </body>
 </html>
