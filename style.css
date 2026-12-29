@@ -99,14 +99,14 @@ header {
 nav {
   position: sticky;
   top: .75rem;
-  z-index: 1;
+  z-index: 2;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   width: fit-content;
   max-width: calc(100% - 2rem);
   margin: -1.6rem auto 0;
   padding: .35rem;
-  overflow-x: auto;
-  scrollbar-width: none;
   border-radius: 2rem;
   background: var(--surface);
   box-shadow: var(--shadow);
@@ -132,6 +132,8 @@ dl { display: grid; gap: 1rem; margin: 0; }
 dl > div { display: flex; flex-wrap: wrap; align-content: start; gap: .45rem; padding: 1.35rem; }
 dt { width: 100%; margin-bottom: .35rem; font-weight: 700; }
 dd { margin: 0; padding: .2rem .7rem; border-radius: 1rem; background: var(--tint); font-size: .9rem; }
+.core { border: 2px solid var(--accent); }
+.core dd { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 
 /* Experience: the rocket sticks to mid-screen, so it travels the track on scroll */
 .timeline { position: relative; display: grid; gap: 1.25rem; padding-left: 3.25rem; view-timeline: --trip; view-timeline-inset: 50%; }
@@ -144,6 +146,10 @@ article { display: grid; padding: 1.5rem; }
 .org, .dates { margin: 0; color: var(--muted); }
 .org strong { color: var(--accent); }
 .dates { order: -1; font-size: .9rem; font-weight: 600; }
+.earlier ul { padding: 0; list-style: none; }
+.earlier li { display: grid; }
+.earlier li + li { margin-top: 1rem; }
+.earlier h4, .earlier p { margin: 0; }
 
 /* Education and certifications */
 .pair { display: grid; gap: 4rem 1.25rem; }
@@ -154,6 +160,9 @@ article { display: grid; padding: 1.5rem; }
 .issuer { display: block; color: var(--muted); }
 
 @media (max-width: 47.99rem) {
+  html { scroll-padding-top: 7rem; }
+  nav { border-radius: 1.25rem; }
+  nav a { padding: .4rem .6rem; font-size: .85rem; }
   header { align-items: end; min-height: 40rem; padding-bottom: 4rem; }
   .hero-rocket { right: 2.5rem; top: 2.5rem; width: 6.5rem; }
   .c3 { right: -6rem; bottom: auto; top: 13rem; scale: .7; }
@@ -164,9 +173,12 @@ article { display: grid; padding: 1.5rem; }
 
 @media (min-width: 40rem) {
   dl, .services ul:not(.regions) { grid-template-columns: 1fr 1fr; }
-  .timeline article { grid-template-columns: 1fr auto; column-gap: 1.5rem; padding: 1.75rem; }
-  .timeline article > * { grid-column: 1 / -1; }
-  .timeline article h3 { grid-area: 1 / 1; }
+  .core { grid-column: 1 / -1; }
+  .wide { grid-column: span 2; }
+  .timeline article, .earlier li { grid-template-columns: 1fr auto; column-gap: 1.5rem; }
+  .timeline article { padding: 1.75rem; }
+  .timeline article > *, .earlier li > * { grid-column: 1 / -1; }
+  .timeline article h3, .earlier h4 { grid-area: 1 / 1; }
   .timeline article .dates { grid-area: 1 / 2; line-height: 1.8; }
 }
 
@@ -235,6 +247,8 @@ article { display: grid; padding: 1.5rem; }
   dl { display: block; }
   dl > div { display: block; padding: .05rem 0; }
   dt, dd { display: inline; padding: 0; background: none; font-size: inherit; }
+  .core { border: 0; }
+  .core dd { background: none; color: inherit; }
   dt::after { content: ": "; }
   dd:not(:last-child)::after { content: ", "; }
 
@@ -244,4 +258,6 @@ article { display: grid; padding: 1.5rem; }
   .pair ul { padding: 0 0 0 1.2rem; }
   ul { margin-top: .35rem; }
   li + li { margin-top: 0; }
+  .earlier li + li { margin-top: .35rem; }
+  .timeline .earlier .dates { font-size: inherit; line-height: inherit; }
 }
