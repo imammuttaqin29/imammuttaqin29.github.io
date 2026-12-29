@@ -116,7 +116,7 @@ nav a:hover { background: var(--tint); color: var(--accent); }
 
 /* Sections */
 main { max-width: 71rem; margin: 0 auto; padding: 4.5rem 1.5rem 5rem; }
-section + section, .pair { margin-top: 5rem; }
+section + section, .pair, .pair + section { margin-top: 5rem; }
 .about p { max-width: 46rem; margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.2rem); line-height: 1.75; }
 
 dl > div, article, .pair ul, .services ul:not(.regions) li { border-radius: 1.25rem; background: var(--surface); box-shadow: var(--shadow); }
